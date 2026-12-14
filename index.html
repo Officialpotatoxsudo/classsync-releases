@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ClassSync — Download for Android</title>
+<meta name="description" content="Download the latest signed ClassSync APK. One tap, always the newest release.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='45' font-family='-apple-system,Helvetica,Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #000;
+    --surface: rgba(13, 13, 15, .78);
+    --line: #1c1c1e;
+    --line-bright: #2c2c2e;
+    --text: #f5f5f7;
+    --muted: #8e8e93;
+    --dim: #636366;
+    --green: #30d158;
+    --radius: 22px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  #ascii {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .16;
+    pointer-events: none;
+  }
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.07), transparent 60%),
+      radial-gradient(120% 90% at 50% 110%, rgba(0,0,0,.9), transparent 55%);
+  }
+  main {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px 32px;
+    gap: 20px;
+  }
+  .panel {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px 34px 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(20,20,23,.82), rgba(9,9,11,.9));
+    box-shadow: 0 40px 120px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    text-align: center;
+    animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    border: 1px solid var(--line-bright);
+    background: #0d0d0f;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.1rem, 7.5vw, 3.1rem);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 auto 30px;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -.01em;
+  }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 24px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: transform .12s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn-primary { background: #fff; color: #000; border: 1px solid #fff; }
+  .btn-primary:hover { background: #e9e9ec; }
+  .btn-primary[data-state="downloading"] { background: var(--green); border-color: var(--green); }
+  .btn-primary[data-state="downloading"] svg { animation: bob .9s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(3px); } }
+  .btn-ghost { background: rgba(28,28,30,.6); color: var(--text); border: 1px solid var(--line-bright); }
+  .btn-ghost:hover { background: rgba(44,44,46,.65); }
+  .btn svg { flex: 0 0 auto; }
+  .meta {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 12px;
+    font-size: 12.5px;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .meta .sep { width: 3px; height: 3px; border-radius: 50%; background: #3a3a3c; }
+  .meta strong { color: var(--muted); font-weight: 600; }
+  .hint {
+    margin: 14px auto 0;
+    max-width: 40ch;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--dim);
+  }
+  .grid {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    animation: rise .7s .08s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .cell {
+    padding: 16px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(13,13,15,.6);
+    text-align: left;
+  }
+  .cell b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+  .cell span { display: block; font-size: 11.5px; line-height: 1.45; color: var(--dim); }
+  footer {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--dim);
+    animation: rise .7s .14s cubic-bezier(.2,.7,.2,1) both;
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid #2c2c2e; }
+  footer a:hover { color: var(--text); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  @media (max-width: 460px) {
+    main { padding: 28px 14px 24px; }
+    .panel { padding: 32px 22px 26px; }
+    .grid { grid-template-columns: 1fr; }
+    .cell { display: flex; align-items: baseline; gap: 10px; }
+    .cell b { margin: 0; flex: 0 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="ascii" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+  <section class="panel" aria-labelledby="title">
+    <div class="mark" aria-hidden="true">C</div>
+    <div class="eyebrow"><span class="dot"></span> Official Android release</div>
+    <h1 id="title">Your class,<br>in your pocket.</h1>
+    <p class="sub">Photos, notes, lectures and tasks for your group — synced and sealed with a normal chat-app feel.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="download"
+         href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest/download/ClassSync-latest.apk"
+         aria-label="Download the latest ClassSync APK">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.43.43 0 0 0-.26-.85.5.5 0 0 0-.66.27l-1.88 3.24a11.4 11.4 0 0 0-8.94 0L5.82 5.72a.5.5 0 0 0-.66-.27.43.43 0 0 0-.26.85L6.74 9.5A10.6 10.6 0 0 0 1.4 18h21.2a10.6 10.6 0 0 0-5-8.52zM7.4 15.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm9.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg>
+        <span id="download-label">Download APK</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/Officialpotatoxsudo/classsync-releases/releases/latest">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Release notes on GitHub
+      </a>
+    </div>
+
+    <div class="meta" aria-live="polite">
+      <span><strong id="version">Latest</strong></span>
+      <span class="sep"></span>
+      <span id="size">APK</span>
+      <span class="sep"></span>
+      <span>Android 7.0+</span>
+    </div>
+    <p class="hint">One tap starts <code>ClassSync-latest.apk</code> — always the newest signed build. Open it to install; Android may ask you to allow installs from your browser.</p>
+  </section>
+
+  <div class="grid" aria-label="What you get">
+    <div class="cell"><b>One tap</b><span>No release page or file picking. Tap, wait, install.</span></div>
+    <div class="cell"><b>Signed updates</b><span>Same certificate every build, so updates install inline.</span></div>
+    <div class="cell"><b>Auto OTA</b><span>The app checks for newer versions and verifies the signer.</span></div>
+  </div>
+
+  <footer>
+    <div>SHA-256 <code id="sha">—</code></div>
+    <div>Signed by <code>CN=ClassSync</code> · Source kept private · <a href="https://github.com/Officialpotatoxsudo/classsync-releases">Release repository</a></div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const download = document.getElementById('download');
+  const label = document.getElementById('download-label');
+  const versionEl = document.getElementById('version');
+  const sizeEl = document.getElementById('size');
+  const shaEl = document.getElementById('sha');
+
+  download.addEventListener('click', () => {
+    download.dataset.state = 'downloading';
+    label.textContent = 'Downloading…';
+    setTimeout(() => {
+      delete download.dataset.state;
+      label.textContent = 'Download APK';
+    }, 5000);
+  });
+
+  const formatSize = (bytes) =>
+    bytes ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : 'APK';
+
+  fetch('https://api.github.com/repos/Officialpotatoxsudo/classsync-releases/releases/latest', {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((release) => {
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const asset = assets.find((a) => a.name === 'ClassSync-latest.apk')
+        || assets.find((a) => a.name.endsWith('-release.apk'))
+        || assets.find((a) => a.name.endsWith('.apk'));
+
+      if (release.tag_name) versionEl.textContent = release.tag_name;
+      const size = asset && asset.size;
+      sizeEl.textContent = formatSize(size) + ' download';
+      const digest = asset && asset.digest;
+      if (digest) shaEl.textContent = digest.replace(/^sha256:/, '');
+    })
+    .catch(() => {
+      versionEl.textContent = 'Latest release';
+      sizeEl.textContent = 'Signed APK';
+      shaEl.textContent = 'see release page';
+    });
+})();
+</script>
+</body>
+</html>
